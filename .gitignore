@@ -1,0 +1,11 @@
+*.asv
+*.autosave
+*.m~
+*.mex*
+*.mlappinstall
+*.prj
+slprj/
+codegen/
+results/
+.DS_Store
+Thumbs.db
