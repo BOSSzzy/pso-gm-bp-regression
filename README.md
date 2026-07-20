@@ -27,6 +27,17 @@ From the repository root:
 run("examples/run_excavation_example.m")
 ```
 
+For a complete test and example run from a terminal:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run_example.ps1
+```
+
+```bash
+chmod +x run_example.sh
+./run_example.sh
+```
+
 The example uses the first 45 ordered observations for model fitting and the
 last 7 for independent testing. The fit function reserves the final 20% of its
 input rows as a chronological validation block. It prints the test metrics and
