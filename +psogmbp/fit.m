@@ -29,10 +29,10 @@ gmObjective = @(lambda) gmValidationRmse(y, fitCount, options.GMWindow, lambda(1
 [bestLambda, gmCurve] = runPso(gmObjective, 0, 1, options);
 gm = fitGm(y(end - options.GMWindow + 1:end), bestLambda(1));
 allResidualRows = options.GMWindow + 1:sampleCount;
-trend = rollingTrend(y, options.GMWindow, bestLambda(1));
+allTrend = rollingTrend(y, options.GMWindow, bestLambda(1));
 residualCount = min(options.ResidualWindow, numel(allResidualRows));
 residualRows = allResidualRows(end - residualCount + 1:end);
-trend = trend(end - residualCount + 1:end);
+trend = allTrend(end - residualCount + 1:end);
 residual = y(residualRows) - trend;
 
 [normalizedX, inputSettings] = mapminmax(X(residualRows, :)', 0, 1);
@@ -63,6 +63,12 @@ network.trainParam.showWindow = options.ShowWindow;
 network.trainParam.showCommandLine = false;
 [network, trainingRecord] = train(network, normalizedX, normalizedResidual);
 
+normalizedTrainingX = mapminmax('apply', X(allResidualRows, :)', inputSettings);
+normalizedTrainingResidual = network(normalizedTrainingX);
+trainingResidual = mapminmax('reverse', normalizedTrainingResidual, residualSettings)';
+trainingResult = table(allTrend, trainingResidual, allTrend + trainingResidual, ...
+    'VariableNames', {'Trend', 'Residual', 'Prediction'});
+
 model = struct( ...
     'Version', 1, ...
     'FeatureCount', size(X, 2), ...
@@ -80,6 +86,8 @@ info = struct( ...
     'BPConvergence', bpCurve, ...
     'ValidationRows', residualRows(bpFitCount + 1:end), ...
     'ResidualRows', residualRows, ...
+    'TrainingRows', allResidualRows, ...
+    'TrainingResult', trainingResult, ...
     'TrainingRecord', trainingRecord);
 clear restoreRng
 end
