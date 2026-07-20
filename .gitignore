@@ -6,6 +6,8 @@
 *.prj
 slprj/
 codegen/
-results/
+results/*
+!results/pso_gm_bp_example.png
+!results/pso_gm_bp_changes.png
 .DS_Store
 Thumbs.db

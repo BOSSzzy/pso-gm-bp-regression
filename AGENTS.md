@@ -7,8 +7,8 @@ The MATLAB package lives in `+psogmbp/`. Its supported entry points are
 `+psogmbp/private/`. Keep the runnable engineering workflow in
 `examples/run_excavation_example.m`, the anonymous fixture in
 `data/excavation_monitoring.csv`, and automated checks in `tests/`. Do not
-commit generated figures, trained networks, MATLAB caches, or experiment
-output.
+commit generated figures except the two README examples in `results/`; never
+commit trained networks, MATLAB caches, or other experiment output.
 
 ## Development and Test Commands
 

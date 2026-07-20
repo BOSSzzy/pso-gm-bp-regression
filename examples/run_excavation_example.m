@@ -29,7 +29,7 @@ end
 
 renderPanels(outputDirectory, data.step(trainingRows), trainingActual, ...
     info.TrainingResult.Prediction, actual, result.Prediction, ...
-    '预测值', '训练误差', '预测误差', 'pso_gm_bp_example.png')
+    'Value', 'Training error', 'Prediction error', 'pso_gm_bp_example.png')
 
 trainingChangeRows = trainingRows(2:end);
 trainingChangeActual = diff(trainingActual);
@@ -38,7 +38,7 @@ predictionChangeActual = diff([trainingActual(end); actual]);
 predictionChangePrediction = diff([info.TrainingResult.Prediction(end); result.Prediction]);
 renderPanels(outputDirectory, data.step(trainingChangeRows), trainingChangeActual, ...
     trainingChangePrediction, predictionChangeActual, predictionChangePrediction, ...
-    '单次幅度变化值', '训练变化误差', '预测变化误差', ...
+    'Single-step change', 'Training change error', 'Prediction change error', ...
     'pso_gm_bp_changes.png')
 
 function renderPanels(outputDirectory, trainingIndex, trainingActual, ...
@@ -54,9 +54,9 @@ plot(trainingIndex, trainingActual, '-o', 'Color', [0.96, 0.45, 0.42], ...
 hold on
 plot(trainingIndex, trainingPrediction, '--o', 'Color', [0.1, 0.1, 0.1], ...
     'MarkerFaceColor', 'w', 'MarkerSize', 4, 'LineWidth', 1.0)
-title('训练模型')
+title('Training model')
 ylabel(valueLabel)
-legend('实际值', '预测值', 'Location', 'best', 'Box', 'off')
+legend('Actual', 'Prediction', 'Location', 'best', 'Box', 'off')
 box off
 
 predictionIndex = 1:numel(predictionActual);
@@ -66,7 +66,7 @@ plot(predictionIndex, predictionActual, '--o', 'Color', [0.1, 0.1, 0.1], ...
 hold on
 plot(predictionIndex, prediction, '--^', 'Color', [0.16, 0.47, 0.74], ...
     'MarkerFaceColor', 'w', 'MarkerSize', 4, 'LineWidth', 1.0)
-title('预测模型')
+title('Prediction model')
 ylabel(valueLabel)
 box off
 
@@ -74,7 +74,7 @@ trainingErrorAxes = nexttile(layout, 6, [1, 4]);
 bar(trainingIndex, trainingPrediction - trainingActual, 0.55, ...
     'FaceColor', [0.96, 0.45, 0.42], 'EdgeColor', 'none')
 yline(0, 'k-', 'LineWidth', 0.7)
-xlabel('训练数据编号')
+xlabel('Training sample index')
 ylabel(trainingErrorLabel)
 box off
 
@@ -82,7 +82,7 @@ predictionErrorAxes = nexttile(layout, 10);
 bar(predictionIndex, prediction - predictionActual, 0.55, ...
     'FaceColor', [0.16, 0.47, 0.74], 'EdgeColor', 'none')
 yline(0, 'k-', 'LineWidth', 0.7)
-xlabel('预测数据编号')
+xlabel('Prediction sample index')
 ylabel(predictionErrorLabel)
 box off
 
