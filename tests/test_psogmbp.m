@@ -20,6 +20,9 @@ verifyLessThan(testCase, info.GMValidationRMSE, 2e-2)
 verifySize(testCase, result, [4, 3])
 verifyEqual(testCase, result.Prediction, result.Trend + result.Residual, 'AbsTol', 1e-12)
 verifyTrue(testCase, all(isfinite(result{:, :}), 'all'))
+verifyEqual(testCase, info.TrainingResult.Prediction, ...
+    info.TrainingResult.Trend + info.TrainingResult.Residual, 'AbsTol', 1e-12)
+verifyTrue(testCase, all(isfinite(info.TrainingResult{:, :}), 'all'))
 end
 
 function testFixedSeedIsRepeatable(testCase)

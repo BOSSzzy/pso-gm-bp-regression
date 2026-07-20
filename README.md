@@ -29,7 +29,8 @@ run("examples/run_excavation_example.m")
 
 The example uses the first 45 ordered observations for model fitting and the
 last 7 for independent testing. The fit function reserves the final 20% of its
-input rows as a chronological validation block.
+input rows as a chronological validation block. It prints the test metrics and
+saves four-panel value and single-step change figures under `results/`.
 
 ## API
 
@@ -79,10 +80,12 @@ and identifying project information were removed.
 ```matlab
 results = runtests("tests");
 assert(all([results.Passed]));
+run("examples/run_excavation_example.m");
 ```
 
 Tests cover deterministic training, an exponential GM trend, output
-decomposition, finite dimensions, and input validation.
+decomposition, finite dimensions, and input validation. Run all three lines
+from the repository root for a complete test and visualization check.
 
 ## Limitations
 
@@ -94,18 +97,9 @@ decomposition, finite dimensions, and input validation.
 - Small monitoring datasets can still overfit; held-out evaluation remains
   essential.
 
-## 中文简介
-
-本项目使用 PSO 优化 GM(1,1) 的背景系数以预测主趋势，并使用 PSO 初始化的
-BP 神经网络预测残差，最终输出为两部分之和。输入数据必须按时间排序；预测未来
-目标时，需要同时提供对应时段的外部特征。首版仅实现单目标 MATLAB 算法库，不含
-GUI、Python 版本或多模型基线比较。
-
 ## Reference
 
-Shi, L. (2024). *Deformation prediction of supporting structure of deep
-foundation pit based on PSO-BP neural network*.
-[https://doi.org/10.3969/j.issn.1674-3636.2024.03.013](https://doi.org/10.3969/j.issn.1674-3636.2024.03.013)
+张正阳. 基于PSO-GM-BP多元模型的施工工程变形预测系统V1.0. 软著登字第12052344号, 中国, 登记号:2023SR1465171, 授权公开日:2023/11/20.(授权计算机软件著作权)
 
 ## License
 
