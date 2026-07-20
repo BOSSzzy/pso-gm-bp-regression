@@ -32,6 +32,19 @@ last 7 for independent testing. The fit function reserves the final 20% of its
 input rows as a chronological validation block. It prints the test metrics and
 saves four-panel value and single-step change figures under `results/`.
 
+## Example results
+
+### Overall trend
+
+![Overall value prediction](results/pso_gm_bp_example.png)
+
+### Single-step changes
+
+Each point is the current value minus the preceding value. The first test
+change is calculated against the final training value.
+
+![Single-step change prediction](results/pso_gm_bp_changes.png)
+
 ## API
 
 ```matlab
@@ -99,7 +112,10 @@ from the repository root for a complete test and visualization check.
 
 ## Reference
 
-张正阳. 基于PSO-GM-BP多元模型的施工工程变形预测系统V1.0. 软著登字第12052344号, 中国, 登记号:2023SR1465171, 授权公开日:2023/11/20.(授权计算机软件著作权)
+Zhang, Z. (2023). *PSO-GM-BP Multivariate Model-Based Construction
+Engineering Deformation Prediction System V1.0*. Computer Software Copyright
+Registration No. 2023SR1465171 (Certificate No. 12052344), China. Registered
+November 20, 2023.
 
 ## License
 
