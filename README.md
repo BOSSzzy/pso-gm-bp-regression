@@ -123,7 +123,7 @@ from the repository root for a complete test and visualization check.
 
 ## Reference
 
-Zhang, Z. (2023). *PSO-GM-BP Multivariate Model-Based Construction
+Zhang, Z.Y (2023). *PSO-GM-BP Multivariate Model-Based Construction
 Engineering Deformation Prediction System V1.0*. Computer Software Copyright
 Registration No. 2023SR1465171 (Certificate No. 12052344), China. Registered
 November 20, 2023.
